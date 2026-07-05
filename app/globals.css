@@ -1,0 +1,227 @@
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+.merriweather-font {
+  font-family: "Merriweather", serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings: 100;
+}
+
+@theme {
+  /* =====================================================
+     LIGHT MODE - Premium Black & White Foundation
+     ===================================================== */
+
+  /* primary color */
+  --color-primary: #000000;
+  --color-primary-foreground: #ffffff;
+
+  /* Secondary Colors */
+  --color-secondary: #ffffff;
+  --color-secondary-foreground: #000000;
+
+  /* tertiary color */
+  --color-tertiary: linear-gradient(to top, #000000cc, transparent);
+  --color-tertiary-foreground: #fdba74;
+
+  /* Semantic Colors */
+  --color-success: #22c55e;
+  --color-success-foreground: #ffffff;
+  --color-danger: #ef4444;
+  --color-danger-foreground: #fee2e2;
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+  --color-warning: #3a2f1a;
+  --color-warning-foreground: #f5efd5;
+  --color-info: #1a2533;
+  --color-info-foreground: #d5dfe8;
+
+  /* Core UI Foundation */
+  --color-background: #f3f4f6;
+  --color-foreground: #111827;
+  --color-card-primary: #ffffff;
+  --color-card-primary-foreground: #0a0a0a;
+  --color-batch: #c6d88a; /* Used for badge backgrounds */
+  --color-batch-foreground: #1f2937;
+  --color-rating: #fbbf24; /* Used for ratings, stars, highlights, or positive emphasis. */
+  --color-button-primary: #111827;
+  --color-button-secondary: #f08a1e;
+  --color-button-ternary: #2563eb;
+  --color-popover: #f8f8f8; /* Background of floating UI elements like: Dropdown menus, Tooltips, Popovers, Modals */
+  --color-popover-foreground: #0a0a0a;
+  --color-muted: #f0f0f0; /* Used for subtle backgrounds: Disabled areas, Card backgrounds, Sections, Inputs background */
+  --color-muted-foreground: #4b5563;
+  --color-accent: #e8e8e8; /* Used for hover states, highlighted rows, or slight emphasis background. */
+  --color-accent-foreground: #1a1a1a;
+
+  /* Border */
+  --color-border: #e0e0e0;
+
+  /* Chart Colors */
+  --color-chart-1: #000000;
+  --color-chart-2: #333333;
+  --color-chart-3: #666666;
+  --color-chart-4: #999999;
+  --color-chart-5: #cccccc;
+
+  /* Animations - Smooth Transitions */
+  --animate-fade-in: fadeIn 0.3s ease-in-out;
+  --animate-slide-up: slideIn 0.4s ease;
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideIn {
+    0% {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+
+/* =====================================================
+   DARK MODE - Inverted Premium Aesthetic
+   ===================================================== */
+
+:root.dark {
+  --color-primary: #0f172a;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #000000;
+  --color-secondary-foreground: #ffffff;
+
+  --color-tertiary: linear-gradient(to top, #000000cc, transparent);
+  --color-tertiary-foreground: #fdba74;
+
+  --color-background: #1e293b;
+  --color-foreground: #f5f5f5;
+  --color-card-primary: #0f172a;
+  --color-card-primary-foreground: #f5f5f5;
+  --color-batch: #6b8e23;
+  --color-batch-foreground: #f9fafb;
+  --color-button-primary: #343b47;
+  --color-button-secondary: #f08a1e;
+  --color-rating: #fbbf24;
+  --color-popover: #141414;
+  --color-popover-foreground: #f5f5f5;
+  --color-muted: #262626;
+  --color-muted-foreground: #e2e8f0;
+  --color-accent: #2a2a2a;
+  --color-accent-foreground: #f0f0f0;
+
+  --color-border: #333333;
+
+  --color-chart-1: #f5f5f5;
+  --color-chart-2: #cccccc;
+  --color-chart-3: #999999;
+  --color-chart-4: #666666;
+  --color-chart-5: #404040;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-none;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* =====================================================
+   Sidebar Specific Colors
+   ===================================================== */
+:root {
+  --sidebar: hsl(0 0% 98%);
+  --sidebar-foreground: hsl(240 5.3% 26.1%);
+  --sidebar-primary: hsl(240 5.9% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --sidebar-accent: hsl(240 4.8% 95.9%);
+  --sidebar-accent-foreground: hsl(240 5.9% 10%);
+  --sidebar-border: hsl(220 13% 91%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+}
+
+.dark {
+  --sidebar: hsl(240 5.9% 10%);
+  --sidebar-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-primary: hsl(224.3 76.3% 48%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 3.7% 15.9%);
+  --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-border: hsl(240 3.7% 15.9%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+}
+
+@theme inline {
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* =====================================================
+   Central CSS Styles for Consistent LayoutsF
+   ===================================================== */
+
+.container {
+  @apply mx-auto max-w-xl px-4 py-6 sm:max-w-160 md:max-w-3xl md:px-6 md:py-10 lg:max-w-5xl xl:max-w-7xl xl:px-8 xl:py-15 2xl:max-w-384;
+}
+
+.title-text {
+  @apply text-2xl font-bold lg:text-4xl;
+}
+
+.description-text {
+  @apply text-muted-foreground text-sm font-thin lg:text-lg;
+}
+
+.gold-color-text {
+  background: linear-gradient(135deg, #6d5226, #c9a15a, #f2ddb7, #a57c4a, #6d5226);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 1000;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
